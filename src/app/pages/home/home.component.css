@@ -1,0 +1,193 @@
+/* Hero Section Styling */
+
+.hero-container {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  color: white;
+  position: relative;
+}
+
+.hero-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+}
+
+.hero-container .container {
+  position: relative;
+  z-index: 2;
+}
+
+/* App Icon Styling */
+.app-icon .icon-circle {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+}
+
+.app-icon .fas {
+  font-size: 2.5rem;
+  color: white;
+}
+
+/* Typography Overrides */
+.hero-container .text-primary {
+  color: white !important;
+}
+
+.hero-container .text-muted {
+  color: rgba(255, 255, 255, 0.8) !important;
+}
+
+.hero-container .text-secondary {
+  color: rgba(255, 255, 255, 0.9) !important;
+}
+
+/* Button Styling */
+.action-btn {
+  height: 60px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 1.1rem;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+}
+
+.action-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+.btn-primary.action-btn {
+  background: rgba(255, 255, 255, 0.9);
+  color: #667eea;
+  border-color: rgba(255, 255, 255, 0.9);
+}
+
+.btn-primary.action-btn:hover {
+  background: white;
+  color: #667eea;
+  border-color: white;
+}
+
+.btn-outline-primary.action-btn {
+  color: white;
+  border-color: rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.btn-outline-primary.action-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: white;
+  color: white;
+}
+
+.btn-outline-secondary.action-btn {
+  color: rgba(255, 255, 255, 0.9);
+  border-color: rgba(255, 255, 255, 0.6);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.btn-outline-secondary.action-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.8);
+  color: white;
+}
+
+/* Features Section */
+.features-section {
+  padding: 80px 0;
+  background: #f8f9fa;
+}
+
+.feature-card {
+  padding: 2rem 1.5rem;
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+  height: 100%;
+}
+
+.feature-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+}
+
+.feature-icon {
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+}
+
+.feature-icon .fas {
+  font-size: 1.5rem;
+  color: white;
+}
+
+.feature-card h5 {
+  color: #333;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.feature-card p {
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .hero-container {
+    min-height: 60vh;
+  }
+  
+  .action-btn {
+    height: 55px;
+    font-size: 1rem;
+    margin-bottom: 1rem;
+  }
+  
+  .app-icon .icon-circle {
+    width: 70px;
+    height: 70px;
+  }
+  
+  .app-icon .fas {
+    font-size: 2rem;
+  }
+  
+  .features-section {
+    padding: 60px 0;
+  }
+  
+  .feature-card {
+    margin-bottom: 2rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .display-4 {
+    font-size: 2.5rem;
+  }
+  
+  .hero-container {
+    padding: 2rem 0;
+  }
+}

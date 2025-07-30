@@ -1,0 +1,104 @@
+<!-- Hero Section -->
+<div class="hero-container">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-8 col-md-10 text-center">
+        
+        <!-- App Logo/Icon -->
+        <div class="app-icon mb-4">
+          <div class="icon-circle">
+            <img src="assets/app-icon.png" alt="app-icon" height="125px">
+          </div>
+        </div>
+
+        <!-- App Title -->
+        <h1 class="display-4 fw-bold text-primary mb-3">MCQForge</h1>
+        
+        <!-- Tagline -->
+        <p class="lead text-muted mb-5">Smarter Quizzes. Faster Learning.</p>
+        
+        <!-- Subtitle -->
+        <p class="fs-5 text-secondary mb-5">
+          Generate AI-powered multiple choice questions instantly and track your learning progress
+        </p>
+
+        <!-- Action Buttons -->
+        <div class="row g-3 justify-content-center">
+          <div class="col-lg-4 col-md-6">
+            <button 
+              type="button" 
+              class="btn btn-primary btn-lg w-100 action-btn"
+              [routerLink]="['/generate']"
+              (click)="onGenerateQuiz()">
+              <i class="fas fa-plus-circle me-2"></i>
+              Generate New Quiz
+            </button>
+          </div>
+          <div class="col-lg-4 col-md-6">
+            <button 
+              type="button" 
+              class="btn btn-outline-primary btn-lg w-100 action-btn"
+              [routerLink]="['/library']"
+              (click)="onViewLibrary()">
+              <i class="fas fa-book me-2"></i>
+              My Quizzes
+            </button>
+          </div>
+          <div class="col-lg-4 col-md-6">
+            <button 
+              type="button" 
+              class="btn btn-outline-secondary btn-lg w-100 action-btn"
+              [routerLink]="['/results']"
+              (click)="onViewResults()">
+              <i class="fas fa-chart-line me-2"></i>
+              My Scores
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Features Section -->
+<div class="features-section">
+  <div class="container">
+    <div class="row">
+      <div class="col-12 text-center mb-5">
+        <h2 class="h3 text-dark">What Makes MCQForge Unstoppable?</h2>
+        <p class="text-muted mt-2">From cutting-edge AI to real-time performance tracking — here's why creators and learners trust us.</p>
+
+      </div>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-4 col-md-6">
+        <div class="feature-card text-center">
+          <div class="feature-icon">
+            <i class="fas fa-robot"></i>
+          </div>
+          <h5 class="mt-3">AI-Powered</h5>
+          <p class="text-muted">Generate intelligent questions using advanced AI technology</p>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6">
+        <div class="feature-card text-center">
+          <div class="feature-icon">
+            <i class="fas fa-bolt"></i>
+          </div>
+          <h5 class="mt-3">Lightning Fast</h5>
+          <p class="text-muted">Create comprehensive quizzes in seconds, not hours</p>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6">
+        <div class="feature-card text-center">
+          <div class="feature-icon">
+            <i class="fas fa-chart-bar"></i>
+          </div>
+          <h5 class="mt-3">Track Progress</h5>
+          <p class="text-muted">Monitor your learning journey with detailed analytics</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

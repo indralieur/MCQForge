@@ -1,0 +1,97 @@
+<div class="login-container">
+  <!-- Header -->
+  <div class="login-header">
+    <div class="app-logo">
+      <div class="logo-icon">
+        <img src="assets/app-icon.png" alt="app-icon" height="55px">
+      </div>
+      <h1>MCQForge</h1>
+    </div>
+    <h2>Welcome back</h2>
+    <p>Sign in to continue your learning journey</p>
+  </div>
+
+  <!-- Form -->
+  <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login-form">
+    <!-- Email Field -->
+    <div class="form-group">
+      <label for="email">Email Address</label>
+      <div class="input-wrapper">
+        <i class="fas fa-envelope input-icon"></i>
+        <input
+          type="email"
+          id="email"
+          formControlName="email"
+          placeholder="Enter your email"
+          [class.error]="loginForm.get('email')?.invalid && loginForm.get('email')?.touched"
+        />
+      </div>
+      <div class="error-message" *ngIf="loginForm.get('email')?.invalid && loginForm.get('email')?.touched">
+        <span *ngIf="loginForm.get('email')?.errors?.['required']">Email is required</span>
+        <span *ngIf="loginForm.get('email')?.errors?.['email']">Please enter a valid email</span>
+      </div>
+    </div>
+
+    <!-- Password Field -->
+    <div class="form-group">
+      <label for="password">Password</label>
+      <div class="input-wrapper">
+        <i class="fas fa-fingerprint input-icon"></i>
+        <input
+          [type]="showPassword ? 'text' : 'password'"
+          id="password"
+          formControlName="password"
+          placeholder="Enter your password"
+          [class.error]="loginForm.get('password')?.invalid && loginForm.get('password')?.touched"
+        />
+        <button 
+          type="button" 
+          class="password-toggle"
+          (click)="togglePasswordVisibility()"
+          aria-label="Toggle password visibility"
+        >
+          <i [class]="showPassword ? 'fas fa-eye-slash' : 'fas fa-eye'"></i>
+        </button>
+      </div>
+      <div class="error-message" *ngIf="loginForm.get('password')?.invalid && loginForm.get('password')?.touched">
+        <span *ngIf="loginForm.get('password')?.errors?.['required']">Password is required</span>
+      </div>
+    </div>
+
+    <!-- Remember Me & Forgot Password -->
+    <div class="form-options">
+      <label class="checkbox-wrapper">
+        <input type="checkbox" formControlName="rememberMe" />
+        <span class="checkmark"></span>
+        <span class="checkbox-text">Remember me</span>
+      </label>
+      <a href="#" class="forgot-link" (click)="forgotPassword($event)">Forgot password?</a>
+    </div>
+
+    <!-- Login Button -->
+    <button 
+      type="submit" 
+      class="login-btn" 
+      [disabled]="loginForm.invalid || isLoading"
+      [class.loading]="isLoading"
+    >
+      <span *ngIf="!isLoading">Sign In</span>
+      <span *ngIf="isLoading">Signing In...</span>
+      <i class="fas fa-arrow-right" *ngIf="!isLoading"></i>
+      <i class="fas fa-spinner fa-spin" *ngIf="isLoading"></i>
+    </button>
+
+    <!-- Error Alert -->
+    <div class="alert-error" *ngIf="loginError">
+      <i class="fas fa-exclamation-triangle"></i>
+      <span>{{ loginError }}</span>
+    </div>
+  </form>
+
+  <!-- Register Prompt -->
+  <div class="register-prompt">
+    <p>Don't have an account? 
+      <a [routerLink]="['/register']" class="register-link">Create one here</a>
+    </p>
+  </div>
+</div>
