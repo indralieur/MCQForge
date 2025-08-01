@@ -3,6 +3,8 @@ import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
 
+declare var particlesJS: any;
+
 @Component({
   selector: 'app-register',
   templateUrl: './register.component.html',
@@ -18,6 +20,50 @@ export class RegisterComponent implements OnInit {
     private formBuilder: FormBuilder,
     private router: Router
   ) {}
+
+  ngAfterViewInit(): void {
+    particlesJS('particles-js', {
+      particles: {
+        number: {
+          value: 120,
+          density: {
+            enable: true,
+            value_area: 800
+          }
+        },
+        color: {
+          value: '#ffffff'
+        },
+        opacity: {
+          value: 0.5,
+          random: true
+        },
+        size: {
+          value: 3,
+          random: true
+        },
+        move: {
+          direction: 'bottom',
+          speed: 6
+        },
+        line_linked: {
+          enable: false
+        }
+      },
+      interactivity: {
+        events: {
+          onhover: {
+            enable: true,
+            type: 'grab'
+          },
+          onclick: {
+            enable: false
+          }
+        }
+      },
+      retina_detect: true
+    });
+  }
 
   ngOnInit(): void {
     this.initializeForm();

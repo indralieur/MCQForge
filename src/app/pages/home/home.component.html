@@ -1,74 +1,85 @@
+<header class="app-header">
+  <div class="logo">
+    <img src="assets/app-icon.png" alt="app-icon" height="45px">
+    MCQForge
+  </div>
+  <nav class="header-nav">
+    <a href="/home" class="home-link">Home</a>
+    <div class="auth-capsule">
+      <a href="/login" class="auth-button">Login</a>
+      <a href="/register" class="auth-button">Register</a>
+    </div>
+  </nav>
+</header>
 <!-- Hero Section -->
-<div class="hero-container">
+<div class="hero-container" #heroContainer style="font-family: Instrument Sans, serif">
+  <!-- Particles Canvas -->
+  <div id="tsparticles" #tsparticles class="particles-background"></div>
+  
   <div class="container">
     <div class="row justify-content-center">
       <div class="col-lg-8 col-md-10 text-center">
-        
+       
         <!-- App Logo/Icon -->
         <div class="app-icon mb-4">
           <div class="icon-circle">
             <img src="assets/app-icon.png" alt="app-icon" height="125px">
           </div>
         </div>
-
         <!-- App Title -->
-        <h1 class="display-4 fw-bold text-primary mb-3">MCQForge</h1>
-        
+        <h1 class="display-4 fw-bold text-primary mb-3" style="font-family: Cinzel, serif;">MCQForge</h1>
+       
         <!-- Tagline -->
         <p class="lead text-muted mb-5">Smarter Quizzes. Faster Learning.</p>
-        
+       
         <!-- Subtitle -->
         <p class="fs-5 text-secondary mb-5">
           Generate AI-powered multiple choice questions instantly and track your learning progress
         </p>
-
         <!-- Action Buttons -->
         <div class="row g-3 justify-content-center">
           <div class="col-lg-4 col-md-6">
-            <button 
-              type="button" 
+            <button
+              type="button"
               class="btn btn-primary btn-lg w-100 action-btn"
-              [routerLink]="['/generate']"
+              [routerLink]="['/generate-quiz']"
               (click)="onGenerateQuiz()">
               <i class="fas fa-plus-circle me-2"></i>
               Generate New Quiz
             </button>
           </div>
           <div class="col-lg-4 col-md-6">
-            <button 
-              type="button" 
+            <button
+              type="button"
               class="btn btn-outline-primary btn-lg w-100 action-btn"
-              [routerLink]="['/library']"
+              [routerLink]="['/your-quizzes']"
               (click)="onViewLibrary()">
               <i class="fas fa-book me-2"></i>
               My Quizzes
             </button>
           </div>
           <div class="col-lg-4 col-md-6">
-            <button 
-              type="button" 
+            <button
+              type="button"
               class="btn btn-outline-secondary btn-lg w-100 action-btn"
-              [routerLink]="['/results']"
+              [routerLink]="['/your-scores']"
               (click)="onViewResults()">
               <i class="fas fa-chart-line me-2"></i>
               My Scores
             </button>
           </div>
         </div>
-
       </div>
     </div>
   </div>
 </div>
-
 <!-- Features Section -->
-<div class="features-section">
+<div class="features-section" style="font-family: Instrument sans, serif">
   <div class="container">
     <div class="row">
       <div class="col-12 text-center mb-5">
         <h2 class="h3 text-dark">What Makes MCQForge Unstoppable?</h2>
         <p class="text-muted mt-2">From cutting-edge AI to real-time performance tracking — here's why creators and learners trust us.</p>
-
       </div>
     </div>
     <div class="row g-4">
@@ -102,3 +113,12 @@
     </div>
   </div>
 </div>
+<footer class="app-footer">
+  <p>&copy; 2025 MCQForge. All Rights Reserved.</p>
+  <p>A Project Made With &nbsp; <i class="fa-solid fa-heart"></i> &nbsp; by Anmol K.</p>
+  <nav class="footer-nav">
+    <a href="/about">About</a>
+    <a href="/contact">Contact</a>
+    <a href="/privacy">Privacy</a>
+  </nav>
+</footer>

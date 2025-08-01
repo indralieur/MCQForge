@@ -1,12 +1,27 @@
-/* Hero Section Styling */
-
+*{
+  user-select: none;
+}
+/* Hero Section Styling with Particles */
 .hero-container {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, 
+    #667eea 0%, 
+    #764ba2 100%);
   min-height: 70vh;
   display: flex;
   align-items: center;
   color: white;
   position: relative;
+  overflow: hidden;
+}
+
+/* Particles Background */
+.particles-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
 }
 
 .hero-container::before {
@@ -16,13 +31,13 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.02);
+  z-index: 2;
 }
 
 .hero-container .container {
   position: relative;
-  z-index: 2;
+  z-index: 3;
 }
 
 /* App Icon Styling */
@@ -62,6 +77,8 @@
   font-size: 1.1rem;
   transition: all 0.3s ease;
   border: 2px solid transparent;
+  position: relative;
+  z-index: 4;
 }
 
 .action-btn:hover {
@@ -157,26 +174,26 @@
   .hero-container {
     min-height: 60vh;
   }
-  
+ 
   .action-btn {
     height: 55px;
     font-size: 1rem;
     margin-bottom: 1rem;
   }
-  
+ 
   .app-icon .icon-circle {
     width: 70px;
     height: 70px;
   }
-  
+ 
   .app-icon .fas {
     font-size: 2rem;
   }
-  
+ 
   .features-section {
     padding: 60px 0;
   }
-  
+ 
   .feature-card {
     margin-bottom: 2rem;
   }
@@ -186,8 +203,167 @@
   .display-4 {
     font-size: 2.5rem;
   }
-  
+ 
   .hero-container {
     padding: 2rem 0;
+  }
+}
+.app-footer {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  text-align: center;
+  padding: 2rem 1rem;
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 0.95rem;
+}
+
+.footer-nav a {
+  color: rgba(255, 255, 255, 0.8);
+  margin: 0 12px;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footer-nav a:hover {
+  color: white;
+}
+.app-header {
+  background-color: white;
+  color: #333;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.2rem 2rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  font-family: 'Instrument Sans', sans-serif;
+}
+
+.logo {
+  font-family: 'Cinzel', serif;
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: #667eea;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.header-nav .home-link {
+  text-decoration: none;
+  color: #555;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.header-nav .home-link:hover {
+  color: #764ba2;
+}
+
+/* Capsule Split Button */
+.auth-capsule {
+  display: flex;
+  border-radius: 25px;
+  overflow: hidden;
+  position: relative;
+  background: linear-gradient(to right, #667eea, #764ba2);
+  box-shadow: 0 2px 6px rgba(102, 126, 234, 0.2);
+  transition: box-shadow 0.2s ease;
+}
+
+.auth-capsule:hover {
+  box-shadow: 0 4px 10px rgba(102, 126, 234, 0.3);
+}
+
+.auth-button {
+  padding: 0.6rem 1.2rem;
+  text-decoration: none;
+  color: white;
+  font-weight: 500;
+  font-size: 0.9rem;
+  position: relative;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 70px;
+}
+
+.auth-button:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+/* Divider line between buttons */
+.auth-button:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 20%;
+  height: 60%;
+  width: 1px;
+  background-color: rgba(255, 255, 255, 0.3);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .app-header {
+    padding: 1rem 1.5rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .logo {
+    font-size: 1.5rem;
+  }
+
+  .header-nav {
+    gap: 1rem;
+  }
+
+  .auth-button {
+    padding: 0.5rem 1rem;
+    font-size: 0.85rem;
+    min-width: 60px;
+  }
+}
+
+@media (max-width: 480px) {
+  .app-header {
+    padding: 0.8rem 1rem;
+  }
+
+  .logo {
+    font-size: 1.3rem;
+  }
+
+  .logo img {
+    height: 35px !important;
+  }
+
+  .header-nav {
+    flex-direction: column;
+    gap: 0.8rem;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .auth-capsule {
+    order: 2;
+  }
+
+  .home-link {
+    order: 1;
+  }
+
+  .auth-button {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.8rem;
+    min-width: 55px;
   }
 }

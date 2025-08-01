@@ -8,16 +8,59 @@
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
   position: relative;
   margin: 2rem auto;
+  font-family: "Instrument sans", serif;
+  z-index: 1;
 }
 
 /* Host component styling for full-screen background */
+/* login.component.css */
 :host {
   display: block;
   min-height: 100vh;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  padding: 2rem 1rem;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  background: linear-gradient(270deg, #667eea, #764ba2, #667eea);
+  background-size: 600% 600%;
+  animation: loginGradientMove 12s ease infinite;
+  font-family: 'Instrument Sans', sans-serif;
+  position: relative;
+  overflow: hidden;
 }
+
+@keyframes loginGradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.particles-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.login-content {
+  position: relative;
+  z-index: 2;
+  max-width: 400px;
+  margin: 0 auto;
+  padding: 3rem 2rem;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(8px);
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+  text-align: center;
+  color: white;
+}
+
+.login-heading {
+  font-family: 'Cinzel', serif;
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+}
+
+
 
 /* Header Styles */
 .login-header {

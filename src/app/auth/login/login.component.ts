@@ -1,7 +1,9 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, AfterViewInit } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, ActivatedRoute, RouterModule } from '@angular/router';
+
+declare var particlesJS: any;
 
 @Component({
   selector: 'app-login',
@@ -10,7 +12,7 @@ import { Router, ActivatedRoute, RouterModule } from '@angular/router';
   standalone: true,
   imports:[ReactiveFormsModule, CommonModule, RouterModule]
 })
-export class LoginComponent implements OnInit {
+export class LoginComponent implements OnInit, AfterViewInit {
   loginForm!: FormGroup;
   isLoading = false;
   showPassword = false;
@@ -22,6 +24,49 @@ export class LoginComponent implements OnInit {
     private router: Router,
     private route: ActivatedRoute
   ) {}
+  ngAfterViewInit(): void {
+    particlesJS('particles-js', {
+      particles: {
+        number: {
+          value: 120,
+          density: {
+            enable: true,
+            value_area: 800
+          }
+        },
+        color: {
+          value: '#ffffff'
+        },
+        opacity: {
+          value: 0.5,
+          random: true
+        },
+        size: {
+          value: 3,
+          random: true
+        },
+        move: {
+          direction: 'bottom',
+          speed: 6
+        },
+        line_linked: {
+          enable: false
+        }
+      },
+      interactivity: {
+        events: {
+          onhover: {
+            enable: true,
+            type: 'grab'
+          },
+          onclick: {
+            enable: false
+          }
+        }
+      },
+      retina_detect: true
+    });
+  }
 
   ngOnInit(): void {
     this.initializeForm();
