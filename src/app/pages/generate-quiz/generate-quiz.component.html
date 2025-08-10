@@ -1,1 +1,192 @@
-<p>generate-quiz works!</p>
+<!-- Updated Header Section -->
+<header class="app-header">
+  <div class="logo">
+    <img src="assets/app-icon.png" alt="app-icon" height="45px">
+    MCQForge
+  </div>
+  <nav class="header-nav">
+    <a href="/home" class="home-link">Home</a>
+  </nav>
+</header>
+
+
+<!-- Hero Container with Particles Background -->
+<div class="hero-container" #heroContainer>
+  <!-- Particles Canvas -->
+  <div id="tsparticles" #tsparticles class="particles-background"></div>
+  
+  <div class="page-container">
+    <main class="content-container">
+      <!-- JSON-Based Prompt Input Section -->
+      <!-- JSON Based Generation Instructions -->
+      <div class="method-instructions">
+        <h3 class="method-title">
+          JSON Based Generation
+        </h3>
+        <ul class="method-steps">
+          <li>Copy the provided AI prompt template.</li>
+          <li>Insert your study material in the placeholder section of the prompt.</li>
+          <li>Paste the AI-generated JSON output into the input box below.</li>
+          <li>Click "Generate Quiz" to create your MCQs.</li>
+        </ul>
+      </div>
+
+      <section class="json-section">
+        <div class="prompt-display-container">
+          <div class="prompt-header">
+            <h3 class="section-title">
+              <i class="fa fa-code section-icon"></i>
+              AI Prompt Template
+            </h3>
+            <button 
+              class="copy-button" 
+              (click)="copyPrompt()" 
+              [attr.aria-label]="'Copy prompt to clipboard'">
+              <i class="fa fa-copy"></i>
+            </button>
+          </div>
+          
+          <div class="prompt-display-box" #promptBox>
+            <pre class="prompt-content"><span class="comment">You are an AI that extracts multiple choice questions from educational content.</span>
+            <span class="comment">Read the content provided below and generate a list of multiple choice questions in JSON format.</span>
+
+            <span class="comment">Each question must have:</span>
+            <span class="comment">- A question string (`question`)</span>
+            <span class="comment">- Four options (`options`) labeled A–D</span>
+            <span class="comment">- A key specifying the correct answer (`correctOption`)</span>
+            <span class="comment">- A list of wrong options (`wrongOptions`)</span>
+            <span class="comment">- A topic or category if it can be inferred (`topic`) — optional but preferred</span>
+
+            <span class="keyword">Output format:</span>
+            <span class="bracket">{{ '{' }}</span>
+              <span class="property">"questions"</span><span class="bracket">: [</span>
+                <span class="bracket">{{ '{' }}</span>
+                  <span class="property">"question"</span><span class="bracket">:</span> <span class="string">"string"</span><span class="bracket">,</span>
+                  <span class="property">"options"</span><span class="bracket">: {{ '{' }}</span>
+                    <span class="property">"A"</span><span class="bracket">:</span> <span class="string">"string"</span><span class="bracket">,</span>
+                    <span class="property">"B"</span><span class="bracket">:</span> <span class="string">"string"</span><span class="bracket">,</span>
+                    <span class="property">"C"</span><span class="bracket">:</span> <span class="string">"string"</span><span class="bracket">,</span>
+                    <span class="property">"D"</span><span class="bracket">:</span> <span class="string">"string"</span>
+                  <span class="bracket">{{ '}' }},</span>
+                  <span class="property">"correctOption"</span><span class="bracket">:</span> <span class="string">"A"</span><span class="bracket">,</span>
+                  <span class="property">"wrongOptions"</span><span class="bracket">:</span> <span class="bracket">[</span><span class="string">"B"</span><span class="bracket">,</span> <span class="string">"C"</span><span class="bracket">,</span> <span class="string">"D"</span><span class="bracket">],</span>
+                  <span class="property">"topic"</span><span class="bracket">:</span> <span class="string">"optional topic here"</span>
+                <span class="bracket">{{ '}' }},</span>
+                <span class="comment">...</span>
+              <span class="bracket">]</span>
+            <span class="bracket">{{ '}' }}</span>
+
+            <span class="keyword">Please generate 20 high-quality MCQs based strictly on the passage below.</span>
+
+            <span class="comment">--- &lt;&lt;Insert educational passage here&gt;&gt;</span></pre>
+          </div>
+
+          <div class="copy-feedback" [class.show]="showCopyFeedback">
+            <i class="fa fa-check"></i> Copied ✓
+          </div>
+        </div>
+
+        <div class="json-input-container">
+          <label for="jsonInput" class="input-label">
+            <i class="fa fa-brackets-curly input-icon"></i>
+            Paste your generated JSON here:
+          </label>
+          
+          <textarea
+            id="jsonInput"
+            #jsonTextarea
+            class="json-textarea"
+            [class.invalid]="!isJsonValid && jsonInput.length > 0"
+            placeholder="Paste the AI-generated JSON response here..."
+            maxlength="20000"
+            [(ngModel)]="jsonInput"
+            (input)="validateJson()"
+            rows="12">
+          </textarea>
+          
+          <div class="input-footer">
+            <span class="character-count">
+              {{ jsonInput.length }}/20,000 characters
+            </span>
+            <span class="validation-status" [class.valid]="isJsonValid" [class.invalid]="!isJsonValid && jsonInput.length > 0">
+              <i class="fa" [class.fa-check-circle]="isJsonValid" [class.fa-exclamation-triangle]="!isJsonValid && jsonInput.length > 0"></i>
+              {{ getValidationMessage() }}
+            </span>
+          </div>
+        </div>
+
+        <button 
+          class="generate-button primary"
+          [disabled]="!isJsonValid || isGenerating"
+          (click)="generateQuiz()">
+          <i class="fa-solid fa-hexagon-nodes" 
+            [class.fa-hexagon-nodes-bolt]="!isGenerating" 
+            [class.fa-spinner]="isGenerating" 
+            [class.fa-spin]="isGenerating">
+          </i>
+          {{ isGenerating ? 'Generating...' : 'Generate Quiz' }}
+        </button>
+
+      </section>
+
+      <!-- Divider -->
+      <div class="section-divider">
+        <div class="divider-line"></div>
+        <span class="divider-text">OR</span>
+        <div class="divider-line"></div>
+      </div>
+
+      <!-- Upload Content Section (Coming Soon) -->
+      <!-- File Upload Based Generation Instructions -->
+        <div class="method-instructions">
+          <h3 class="method-title">
+            File Upload Based Generation
+          </h3>
+          <ul class="method-steps">
+            <li>Upload your study material file (e.g., .txt, .docx, .pdf).</li>
+            <li>The AI will process your file and generate MCQs automatically.</li>
+            <li>Review the MCQs before finalizing the quiz.</li>
+            <li>Click "Generate Quiz" to get your quiz.</li>
+          </ul>
+        </div>
+
+      <section class="upload-section coming-soon">
+        <h3 class="section-title">
+          <i class="fa fa-upload section-icon"></i>
+          Upload Study Material
+          <span class="coming-soon-badge">Coming Soon</span>
+        </h3>
+
+        <div class="study-material-container">
+          <div class="textarea-container">
+            <textarea
+              class="study-material-textarea disabled"
+              placeholder="Paste your study material here..."
+              disabled
+              rows="8">
+            </textarea>
+            
+            <button class="file-upload-button disabled" disabled>
+              <i class="fa fa-paperclip"></i>
+              <span class="sr-only">Upload file</span>
+            </button>
+          </div>
+
+          <div class="file-info">
+            <small class="file-types">Supported formats: .txt, .docx, .pdf</small>
+          </div>
+        </div>
+
+        <button class="generate-button secondary disabled" disabled>
+          <i class="fa fa-hexagon-nodes-bolt"></i>
+          Generate Quiz
+        </button>
+        
+        <p class="coming-soon-text">
+          <i class="fa fa-clock"></i>
+          This feature is coming soon! Stay tuned for direct content upload and AI generation.
+        </p>
+      </section>
+    </main>
+  </div>
+</div>

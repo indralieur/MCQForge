@@ -5,6 +5,7 @@ import { YourQuizzesComponent } from './pages/your-quizzes/your-quizzes.componen
 import { YourScoresComponent } from './pages/your-scores/your-scores.component';
 import { LoginComponent } from './auth/login/login.component';
 import { RegisterComponent } from './auth/register/register.component';
+import { QuizComponent } from './pages/quiz/quiz.component';
 
 export const routes: Routes = [
     {path: '', redirectTo: 'home', pathMatch: 'full'},
@@ -13,5 +14,6 @@ export const routes: Routes = [
     {path: 'your-quizzes', component: YourQuizzesComponent},
     {path: 'your-scores', component: YourScoresComponent},
     {path: 'login', component:LoginComponent},
-    {path: 'register', component:RegisterComponent}
+    {path: 'register', component:RegisterComponent},
+    {path: 'quiz', component: QuizComponent}
 ];

@@ -1,0 +1,169 @@
+<!-- Particles Background Container -->
+<div id="tsparticles"></div>
+
+<!-- Main Content -->
+<div class="quiz-container" *ngIf="quizData && quizData.questions?.length; else noQuiz">
+  
+  <!-- Fixed Timer -->
+  <div class="timer-container">
+    <div class="timer">
+      <i class="timer-icon">⏱️</i>
+      <span class="timer-text">{{ formatTime(elapsedTime) }}</span>
+    </div>
+  </div>
+
+  <!-- Quiz Header -->
+  <div class="quiz-header">
+    <h1 class="quiz-title">{{ quizData.title || 'Generated Quiz' }}</h1>
+    <div class="progress-info">
+      <span class="question-counter">Question {{ currentQuestionIndex + 1 }} of {{ quizData.questions.length }}</span>
+      <div class="progress-bar">
+        <div class="progress-fill" [style.width.%]="((currentQuestionIndex + 1) / quizData.questions.length) * 100"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quiz Content -->
+  <div class="quiz-content" *ngIf="!submitted">
+    <div class="question-card">
+      <div class="question-header">
+        <span class="question-number">{{ currentQuestionIndex + 1 }}</span>
+        <h3 class="question-text">{{ currentQuestion.question }}</h3>
+      </div>
+
+      <div class="options-container">
+        <div 
+          *ngFor="let opt of (currentQuestion.options | keyvalue); let optIndex = index" 
+          class="option-item"
+          [class.selected]="answers[currentQuestionIndex] === opt.key"
+          (click)="selectOption(currentQuestionIndex, opt.key + '')"
+        >
+          <div class="option-radio">
+            <input
+              type="radio"
+              [name]="'q' + currentQuestionIndex"
+              [value]="opt.key"
+              [checked]="answers[currentQuestionIndex] === opt.key"
+              [disabled]="submitted"
+            />
+            <span class="radio-custom"></span>
+          </div>
+          <label class="option-label">
+            <span class="option-key">{{ opt.key }}.</span>
+            <span class="option-text">{{ opt.value }}</span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation Buttons -->
+    <div class="navigation-container">
+      <button 
+        type="button" 
+        class="nav-button secondary" 
+        (click)="previousQuestion()"
+        [disabled]="currentQuestionIndex === 0"
+      >
+        <i class="btn-icon">←</i>
+        Previous
+      </button>
+
+      <div class="nav-center">
+        <span class="question-indicator">
+          {{ currentQuestionIndex + 1 }} / {{ quizData.questions.length }}
+        </span>
+      </div>
+
+      <button 
+        type="button" 
+        class="nav-button primary" 
+        (click)="nextQuestion()"
+        *ngIf="currentQuestionIndex < quizData.questions.length - 1"
+      >
+        Next
+        <i class="btn-icon">→</i>
+      </button>
+
+      <button 
+        type="button" 
+        class="nav-button submit" 
+        (click)="submitQuiz()"
+        *ngIf="currentQuestionIndex === quizData.questions.length - 1"
+      >
+        <i class="btn-icon">✓</i>
+        Submit Test
+      </button>
+    </div>
+  </div>
+
+  <!-- Results View -->
+  <div class="results-container" *ngIf="submitted">
+    <div class="results-header">
+      <div class="results-icon">🎉</div>
+      <h2 class="results-title">Test Complete!</h2>
+      <div class="score-display">
+        <span class="score-text">Your Score</span>
+        <span class="score-value">{{ score }} / {{ quizData.questions.length }}</span>
+        <span class="score-percentage">({{ getScorePercentage() }}%)</span>
+      </div>
+    </div>
+
+    <!-- Detailed Results -->
+    <div class="detailed-results">
+      <h3 class="results-section-title">Question Review</h3>
+      <div *ngFor="let q of quizData.questions; let i = index" class="result-item">
+        <div class="result-question">
+          <span class="result-number">{{ i + 1 }}.</span>
+          <span class="result-text">{{ q.question }}</span>
+        </div>
+        
+        <div class="result-status" [ngClass]="{
+          'correct': answers[i] === q.correctOption,
+          'incorrect': answers[i] && answers[i] !== q.correctOption,
+          'unanswered': !answers[i]
+        }">
+          <div *ngIf="answers[i] === q.correctOption" class="status-correct">
+            <i class="status-icon">✓</i>
+            <span>Correct</span>
+          </div>
+          <div *ngIf="answers[i] && answers[i] !== q.correctOption" class="status-incorrect">
+            <i class="status-icon">✗</i>
+            <span>Incorrect - Correct answer: {{ q.correctOption }}</span>
+          </div>
+          <div *ngIf="!answers[i]" class="status-unanswered">
+            <i class="status-icon">⚬</i>
+            <span>Not answered - Correct answer: {{ q.correctOption }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="results-actions">
+      <button type="button" class="action-button secondary" (click)="restartQuiz()">
+        <i class="btn-icon">↻</i>
+        Retry Test
+      </button>
+      <button type="button" class="action-button primary" (click)="router.navigate(['/'])">
+        <i class="btn-icon">🏠</i>
+        Back to Home
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- No Quiz Template -->
+<ng-template #noQuiz>
+  <div id="tsparticles"></div>
+  <div class="no-quiz-container">
+    <div class="no-quiz-card">
+      <div class="no-quiz-icon">📝</div>
+      <h2 class="no-quiz-title">No Quiz Found</h2>
+      <p class="no-quiz-text">Please generate a quiz first to start your test.</p>
+      <button class="action-button primary" (click)="router.navigate(['/'])">
+        <i class="btn-icon">✨</i>
+        Generate Quiz
+      </button>
+    </div>
+  </div>
+</ng-template>
